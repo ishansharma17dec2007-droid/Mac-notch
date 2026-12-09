@@ -1,0 +1,39 @@
+name: Release MacNotch
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build MacNotch.app
+        run: |
+          chmod +x scripts/build_app.sh
+          ./scripts/build_app.sh
+          ditto -c -k --sequesterRsrc --keepParent build/MacNotch.app build/MacNotch.zip
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" == "main" || -z "$TAG" ]]; then
+            TAG="v1.0.0"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/MacNotch.zip --clobber
+          else
+            gh release create "$TAG" build/MacNotch.zip \
+              --title "MacNotch $TAG" \
+              --notes "Native macOS notch overlay with Now Playing media controls and document drop shelf."
+          fi

@@ -72,7 +72,7 @@ EOF
 fi
 
 echo "Building $APP_NAME (release)..."
-swift build --disable-sandbox -c release --package-path "$ROOT_DIR" "${SWIFT_OVERLAY_FLAGS[@]}"
+swift build --disable-sandbox -c release --package-path "$ROOT_DIR" ${SWIFT_OVERLAY_FLAGS[@]+"${SWIFT_OVERLAY_FLAGS[@]}"}
 
 BIN_PATH="$(swift build --disable-sandbox -c release --package-path "$ROOT_DIR" --show-bin-path)/$APP_NAME"
 if [[ ! -f "$BIN_PATH" ]]; then
@@ -102,7 +102,7 @@ rm -rf "$ICONSET_DIR"
 mkdir -p "$ICONSET_DIR"
 
 echo "Generating AppIcon..."
-swift -sdk "$SDK_PATH" "${SWIFT_INTERP_FLAGS[@]}" \
+swift -sdk "$SDK_PATH" ${SWIFT_INTERP_FLAGS[@]+"${SWIFT_INTERP_FLAGS[@]}"} \
   "$ROOT_DIR/scripts/generate_icon.swift" "$ICONSET_DIR"
 
 if ! iconutil -c icns "$ICONSET_DIR" -o "$APP_BUNDLE/Contents/Resources/AppIcon.icns" 2>/dev/null; then
