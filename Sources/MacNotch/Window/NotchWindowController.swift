@@ -161,7 +161,7 @@ final class NotchWindowController: NSObject {
 
         let hostingView = NSHostingView(rootView: rootView)
         hostingView.frame = contentRect
-        hostingView.autoresizingMask = [.width, .height]
+        hostingView.autoresizingMask = NSView.AutoresizingMask([.width, .height])
         panel.contentView = hostingView
         panel.orderFrontRegardless()
 

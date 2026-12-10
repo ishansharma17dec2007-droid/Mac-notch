@@ -10,8 +10,22 @@ struct NotchContentView: View {
 
     @Bindable private var settings = NotchSettings.shared
     @Bindable private var coordinator = NotchCoordinator.shared
-    private var systemMonitor = SystemMonitor.shared
-    private var documentShelf = DocumentShelfManager.shared
+    private let systemMonitor = SystemMonitor.shared
+    private let documentShelf = DocumentShelfManager.shared
+
+    init(
+        canvasWidth: CGFloat,
+        canvasHeight: CGFloat,
+        onRequestCollapse: @escaping () -> Void,
+        onRequestExpand: @escaping () -> Void,
+        onOpenSettings: @escaping () -> Void
+    ) {
+        self.canvasWidth = canvasWidth
+        self.canvasHeight = canvasHeight
+        self.onRequestCollapse = onRequestCollapse
+        self.onRequestExpand = onRequestExpand
+        self.onOpenSettings = onOpenSettings
+    }
 
     static let expandedWidth: CGFloat = 390
     static let expandedHeight: CGFloat = 152

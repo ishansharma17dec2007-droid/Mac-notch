@@ -2,6 +2,8 @@ name: Release MacNotch
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -23,12 +25,13 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent build/MacNotch.app build/MacNotch.zip
 
       - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
           if [[ "$TAG" == "main" || -z "$TAG" ]]; then
-            TAG="v1.0.0"
+            TAG="v1.0.1"
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/MacNotch.zip --clobber

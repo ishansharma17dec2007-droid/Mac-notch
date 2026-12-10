@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Bindable private var settings = NotchSettings.shared
 
+    init() {}
+
     var body: some View {
         VStack(spacing: 0) {
             // Live miniature preview header
